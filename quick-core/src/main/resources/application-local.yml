@@ -1,0 +1,26 @@
+mysql_host: localhost
+spring:
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 1
+      password: xxxx
+  datasource:
+    druid:
+      password: xxxx
+
+  mail:
+    username: 1041765757@qq.com
+    password: xxx
+customizer:
+  infra:
+    mqtt:
+      connectionUrls:
+        - protocol: mqtt_tcp
+          url: tcp://192.168.10.6:21883
+      client:
+        clientIdPrefix: boot-quick
+        username: system
+        password: Aa&123456
+      enable: true

@@ -2,23 +2,42 @@
 <project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xmlns="http://maven.apache.org/POM/4.0.0"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <parent>
-        <artifactId>ddf-common</artifactId>
-        <groupId>io.github.dongfangding</groupId>
-        <version>boot3.5-2025.1-SNAPSHOT</version>
-        <relativePath/>
-    </parent>
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.ddf.spring-boot</groupId>
     <artifactId>spring-boot-quick</artifactId>
     <packaging>pom</packaging>
-    <version>simple3.3-2025.1-SNAPSHOT</version>
+    <version>quickstart3.5-2026.1-SNAPSHOT</version>
     <modules>
         <module>quick-api</module>
         <module>quick-core</module>
     </modules>
+
     <properties>
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
+        <ddf-common.version>boot3.5.16-2026.2-SNAPSHOT</ddf-common.version>
     </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <!-- 1. 必须置于 ddf-common-dependency / spring-boot-dependencies 之前：
+                    全局覆盖 spring-boot-starter，一次性排除所有 spring-boot-starter-* 传递的 Logback -->
+            <dependency>
+                <groupId>io.github.dongfangding</groupId>
+                <artifactId>ddf-common-log4j-bom</artifactId>
+                <version>${ddf-common.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- 2. 主 BOM -->
+            <dependency>
+                <groupId>io.github.dongfangding</groupId>
+                <artifactId>ddf-common-dependency</artifactId>
+                <version>${ddf-common.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 </project>
